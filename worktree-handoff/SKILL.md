@@ -125,13 +125,13 @@ branch 同名但跟踪别的 fork 时，先停止确认。hooks 需要审批时�
 
 - 按规范化绝对 cwd 精确匹配 workspace 与 pane，不按列表位置或侧栏顺序猜。Worktrunk post-start 已创建的 workspace 复用；身份不明先报告阻塞，不抢建重复 workspace。
 - 每个目标只选一名 writer。已有闲置、kind 与 cwd、任务范围都匹配的 agent 复用。默认 Pi；只有用户明确指定其它 kind 才更换，不接管其它 kind。
-- 协调者先给自己的 pane 命名，作为 caller 语义名：`lead-` 加上自己 cwd 的当前分支，并把分支名里的 `/` 换成 `-`，例如 `main` → `lead-main`，`feat/viewed-toggle` → `lead-feat-viewed-toggle`。已是这个名字则保留。没有分支名时停止并报告。
-- worker 的 pane 与 agent 使用同一语义名：`worker-` 加上步骤 3 的分支主题，并把分支名里的 `/` 换成 `-`，例如 `feat/viewed-toggle` → `worker-feat-viewed-toggle`。已是这个名字则保留。别的 pane 已经占用该名字时，才在末尾加仍能区分任务的最少词。
-- 名字如何登记、如何启动、别名冲突怎么处理，以 `luvus` skill 为准。
+- 协调者先给自己的 pane 登记 `lead-` 别名，主题取自己 cwd 的当前分支。没有分支名时停止并报告。worker 的 pane 与 agent 共用一个 `worker-` 别名，主题取步骤 3 的分支。已有匹配且有效的别名则保留。
+- 登记前按 `luvus` skill 规范化并检查完整别名（含前缀）的字符和长度。例如 `release/v1.4` → `lead-release-v1-4`；`fix/love-journal-contract-button-flicker-7146445397` 可缩为 `worker-fix-contract-flicker`。缩短时保留能区分任务的词；路由表记录完整分支、绝对 cwd 和实际别名，不为满足别名限制改分支或路径。
+- 事先发现候选别名被其它 pane 占用时，在长度限制内选最小语义区分词并核对归属。登记、启动或收到 `name_in_use` 后的恢复，以 `luvus` skill 为准。
 - 目标就是协调者当前 pane 时，不把自身任务派给自己；需要独立 pane 时，按 `luvus` skill 在目标 workspace 里启动。
 - busy、blocked 或身份未知的 agent 不覆盖、不强制中断；暂停该 worktree 并请用户决定。启动失败保留现场并报告，不擅自更换执行方式。
 
-**完成标准：路由表有精确 workspace、pane、名称与 kind；worker pane 的名字是 `worker-` 加上该工作单元分支（`/` 换成 `-`）；协调者 pane 的名字是 `lead-` 加上自己 cwd 的当前分支（`/` 换成 `-`）；每个 cwd 仅一名 writer。**
+**完成标准：路由表记录精确 workspace、pane、完整分支、绝对 cwd、实际登记的 `lead-` / `worker-` 别名及 kind；别名符合 Luvus 限制并绑定到正确的 pane；每个 cwd 仅一名 writer。**
 
 ## 5. 完整交接，异步退出
 

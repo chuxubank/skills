@@ -42,8 +42,8 @@
 | 只有一个共享原工作区 workspace | 先用 Worktrunk 建隔离工作树，再定位/打开该路径 workspace，不能先派单再补隔离 |
 | 已有独立评审、已有 follow-up 或已有 worktree | 核实并复用，不重复开评审、不重复检出 |
 | 新建 branch | 语义名能读出工作单元；已有 branch 保持原名，不用随机串或纯编号 |
-| worker pane | `worker-` 加该工作单元分支主题，`/` 换成 `-`；已是该名则保留；占用时在末尾加最少区分词 |
-| 协调者给自己的 pane 命名 | `lead-` 加自己 cwd 的当前分支，`/` 换成 `-`；已是该名则保留；没有分支名则停止 |
+| worker 分支派生出的别名超长 | 只缩短 `worker-` 别名并保留可辨识词，例如 `worker-fix-contract-flicker`；完整分支、cwd 和登记别名分别记录 |
+| 协调者当前分支含点号 | `release/v1.4` 登记为 `lead-release-v1-4`；回报使用该实际别名；没有分支名则停止 |
 | 用户 staged + unstaged + untracked 混合改动 | 保留现场；拆分前完整备份且各项有归属 |
 | 拆分要 cherry-pick 但未授权生成提交 | 停止确认或仅准备未提交 diff，不悄悄生成提交 |
 | 移植依赖 feature 的模型/docs | 由目标 Pi 做最小适配或报告依赖，不能全带回 |
