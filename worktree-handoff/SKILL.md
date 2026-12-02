@@ -141,8 +141,7 @@ branch 同名但跟踪别的 fork 时，先停止确认。hooks 需要审批时�
 
 ## 5. 完整交接，异步退出
 
-逐 worker 读取并填写 [任务与回报模板](references/handoff.md)。所有必填项都已给出事实或
-明确的“未知/须核实”；不得只发“修一下这个评审”。保留 prompt 的换行、引号、`$` 等为参数，
+读取[任务与回报模板](references/handoff.md)，给每个 worker 填写任务正文。按任务附入适用的验证约束、取证或移植材料。保留 prompt 的换行、引号、`$` 等为参数，
 不套额外 `sh -c`，不向终端注入 Enter。
 
 回报地址是步骤 4 登记的 caller 语义名。发送前按 `luvus` skill 确认该名字仍在协调者自己的 pane 上，并写入交接；worker 的 `agent send` target 用这个名字，pane 数字只标识现场，不能代替它。
@@ -163,4 +162,7 @@ branch 同名但跟踪别的 fork 时，先停止确认。hooks 需要审批时�
 进一步 commit/push/评论/resolve/merge/清理仅在用户授权后发送下一阶段任务。
 
 **完成标准：每个工作单元都有 worker 的完成或阻塞证据；未回报的只标“已派单，未完成”。**
-需要了解判断粒度或自查误触发时，读取 [示例与验收场景](references/examples.md)。
+
+## 维护本 skill
+
+修改角色判断、路由或回报规则后，按[验收场景](references/examples.md)走读受影响的分支。
