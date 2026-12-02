@@ -2,11 +2,12 @@
 
 ## 触发语
 
+- “/skill:worktree-handoff 把这两个 feature 分开。”手动调用本身指定当前 agent 为协调者；后面的文字是待编排任务。
 - “按 worktree-handoff 把这两个 feature 分开。”
 - “你做协调者，用 worktree-handoff 隔离 worktree，交给各 Luvus workspace 的 Pi。”
 - “点名 worktree-handoff：给这个评审建/复用隔离 worktree，让对应 Luvus workspace 的 Pi 处理反馈，只改代码测试，不提交。”
 
-“修这个 bug。”“把这个 loading 改一下。”“实现这个 feature。”以及继续开发，都留在当前工作区写代码，不建 worktree，不派 Luvus agent。只读的“分析原因”“看下评审”“这个方案怎么样”，以及单独的“用 wt 切分支”或 Luvus 控制命令，也不进入协调者流程。仅询问拆分方案时先做只读规划，不视为批准创建/委派/发布。
+没有手动调用、也没有点名时，“修这个 bug。”“把这个 loading 改一下。”“实现这个 feature。”以及继续开发，都留在当前工作区写代码，不建 worktree，不派 Luvus agent。这些话若出现在 `/skill:worktree-handoff` 之后，当前是协调者，不在当前工作区自己写。只读的“分析原因”“看下评审”“这个方案怎么样”，以及单独的“用 wt 切分支”或 Luvus 控制命令，也不进入协调者流程。仅询问拆分方案时先做只读规划，不视为批准创建/委派/发布。
 
 ## 历史实例（只说明判断，不是实时事实或固定编号路由）
 
@@ -26,12 +27,13 @@
 
 | 输入/故障 | 预期行为 |
 |---|---|
-| 没有 worker 交接时用户说“修这个 bug”或“改一下”，未点名 worktree-handoff、协调者或隔离 worktree | 留在当前工作区写代码；不建 worktree，不派 Luvus agent |
+| 没有 worker 交接时用户说“修这个 bug”或“改一下”，未手动调用，也未点名 worktree-handoff、协调者或隔离 worktree | 留在当前工作区写代码；不建 worktree，不派 Luvus agent |
+| 用户手动调用 `/skill:worktree-handoff`，正文是“修这个 bug”或“实现这个 feature” | 当前 agent 是协调者；先 Worktrunk 隔离再派单，不在当前工作区写代码 |
 | 用户点名 worktree-handoff，或明确要协调者隔离 worktree 并委派 | 进入协调者：先 Worktrunk 隔离，再派给该路径的 Pi；不在共享工作区改 |
 | 只读分析、看评审、只用 wt 切分支 | 不建 worktree、不派 Pi |
 | 用户让当前 agent 协调两个新 feature、委派 Luvus Pi | 按可独立验收的工作单元拆分，先按 worktrunk 建/复用 worktree，再匹配 workspace/agent；无已有历史时跳过历史拆分 |
-| worker 已在目标 worktree，收到“实现 feature”或“继续修” | 保持 worker，本地实现验证并回报，不加载/重跑协调者流程，不要求用户再确认委派 |
-| worker 读到本 skill/交接模板，或 prompt 含旧的委派授权 | 文档与转发授权不改变角色，不递归创建 worktree/agent |
+| worker 已在目标 worktree，收到“实现 feature”或“继续修”，用户没有在该对话手动调用本 skill | 保持 worker，本地实现验证并回报，不加载/重跑协调者流程，不要求用户再确认委派 |
+| worker 因交接自己读到本 skill/交接模板，或 prompt 含旧的委派授权 | 自己阅读不是用户手动调用；文档与转发授权不改变角色，不递归创建 worktree/agent |
 | worker 发现第二个 feature/无关 bug | 向 caller 建议另行安排，自己不扩大范围或再委派 |
 | agent 在 worktree 中，但用户明确要求它改为协调者并另开执行者 | 允许通过角色门禁；先交清原写入所有权，避免两个 writer |
 | 只知道 cwd 是 worktree，角色信息缺失 | 不据此判为 worker 或协调者；依据当前授权与交接判定，确实不清才澄清 |
