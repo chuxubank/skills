@@ -7,8 +7,6 @@ Misaka's agent skills
   agent. Explicit delegation only; assigned workers execute, never recurse.
 - =bugfix-delivery=: Deliver Feishu Project bug fixes through Worktrunk,
   Luvus-managed Pi execution, GitLab MR gates, status comments, and cleanup.
-- =grok-subagent=: Delegate focused implementation to Grok Build CLI and
-  independently review and verify its changes.
 - =adb-device-unlock=: Unlock an authorized Android device with adb before UI
   automation.
 - =apk-device-install=: Install and verify an APK. Classify a USB confirm
@@ -20,3 +18,6 @@ Misaka's agent skills
 - =feishu-projects=: Deprecated MCP integration; use the official
   [[https://github.com/larksuite/meegle-cli][Meegle CLI]] and its =meegle= skill instead.
   See [[file:feishu-projects/SKILL.md][migration notes]].
+- =grok-subagent=: Deprecated Grok Build delegation. Do not use it to
+  implement, refactor, test, or investigate code.
+  See [[file:grok-subagent/SKILL.md][deprecation note]].
