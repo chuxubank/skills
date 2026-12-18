@@ -13,6 +13,9 @@ Misaka's agent skills
   as countdown or staying; do not keep a per-OEM tap table.
 - =mitmproxy-mock=: Simulate HTTP APIs with the bundled mitmproxy WireGuard
   addon and check the client behavior that follows.
+- =meegle-backfill-schedule=: Backfill empty Feishu Project schedules for the
+  current user's bugs and client-development nodes. Comments count as the first
+  operation; resolve or close dates provide the end.
 
 ** Deprecated skills
 - =feishu-projects=: Deprecated MCP integration; use the official
